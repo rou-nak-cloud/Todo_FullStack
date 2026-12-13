@@ -2,9 +2,17 @@ import axios from "axios";
 import AddTask from "./components/AddTask";
 import TaskShow from "./components/TaskShow";
 import { useEffect, useState } from "react";
+import DeleteModal from "./components/DeleteModal";
+import EditModal from "./components/EditModal";
 
 const App = () => {
   const [todo, setTodo] = useState([]);
+
+  const [deleteModal, setDeleteModal] = useState(false);
+  const [delTodoId, setDelTodoId] = useState(null);
+
+  const [editModal, setEditModal] = useState(false);
+  const [editTodoId, setEditTodoId] = useState(null);
 
   async function addTask(input) {
     const inputData = {
@@ -18,11 +26,51 @@ const App = () => {
     console.log(resData.data);
     getAllTask();
   }
+  async function addEditTask(input, updateIndex) {
+    const inputData = {
+      title: input,
+    };
+
+    const resData = await axios.put(
+      `http://localhost:8001/todo/update/${updateIndex}`,
+      inputData,
+    );
+    console.log(resData.data);
+    getAllTask();
+    setEditModal(false);
+    setEditTodoId(null);
+  }
 
   async function getAllTask() {
     const resData = await axios.get("http://localhost:8001/todo/getAll");
     console.log(resData.data.data);
     setTodo(resData.data.data);
+  }
+
+  async function deleteTask(delTodoId) {
+    const resData = await axios.delete(
+      `http://localhost:8001/todo/delete/${delTodoId}`,
+    );
+    console.log(resData);
+    getAllTask();
+    setDeleteModal(false);
+    setDelTodoId(null);
+  }
+
+  function delTodo(index) {
+    setDelTodoId(index);
+    setDeleteModal(true);
+  }
+  function editTodo(index) {
+    setEditTodoId(index);
+    setEditModal(true);
+  }
+
+  function cancelDel() {
+    setDeleteModal(false);
+    setEditModal(false);
+    setDelTodoId(null);
+    setEditTodoId(null);
   }
 
   useEffect(() => {
@@ -33,8 +81,33 @@ const App = () => {
     <>
       <div className=" bg-amber-50">
         <AddTask addTask={addTask} />
-        <TaskShow todo={todo} />
+        {todo.length === 0 ? (
+          <p className="py-8 text-center text-xl text-rose-500/60 ">
+            No Todos yet!!
+          </p>
+        ) : (
+          <TaskShow todo={todo} delTodo={delTodo} editTodo={editTodo} />
+        )}
+        {/* <TaskShow todo={todo} delTodo={delTodo} editTodo={editTodo} /> */}
       </div>
+
+      {deleteModal && (
+        <DeleteModal
+          todo={todo}
+          deleteTask={deleteTask}
+          delTodoId={delTodoId}
+          cancelDel={cancelDel}
+        />
+      )}
+
+      {editModal && (
+        <EditModal
+          addEditTask={addEditTask}
+          cancelDel={cancelDel}
+          editTodoId={editTodoId}
+          todo={todo}
+        />
+      )}
     </>
   );
 };

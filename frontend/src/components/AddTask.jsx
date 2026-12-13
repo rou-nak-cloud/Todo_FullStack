@@ -17,20 +17,20 @@ const AddTask = ({ addTask }) => {
   }
 
   return (
-    <div className="taskAdd flex items-center justify-center flex-col">
+    <div className="taskAdd flex items-center justify-center flex-col bg-amber-100/70 p-3">
       <div className="header p-5">
         <h2 className="text-3xl text-center text-orange-500">
-          Todo with Full Stack
+          Todo Full Stack
         </h2>
       </div>
-      <div className="inputBox flex gap-2 w-[30%]">
+      <div className="inputBox flex gap-2 w-[70%] md:w-[30%]">
         <input
           type="text"
           placeholder="Add Task.."
           value={input}
           onChange={(e) => setInput(e.target.value)}
           onKeyDown={handleEnter}
-          className="border border-amber-700/80 outline-none focus:ring-1 focus:ring-amber-800 px-2 py-1 w-full rounded-md focus:rounded-lg duration-200 ease-in placeholder:text-amber-600 placeholder:opacity-50 text-amber-700 font-medium text-md"
+          className="border border-amber-700/80 outline-none focus:ring-1 focus:ring-amber-800 px-1 py-2 w-full rounded-md focus:rounded-lg duration-200 ease-in placeholder:text-amber-600 placeholder:opacity-50 text-amber-700 font-medium text-md"
         />
         <button
           type="button"
