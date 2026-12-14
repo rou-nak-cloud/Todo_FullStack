@@ -23,7 +23,7 @@ const EditModal = ({ addEditTask, cancelDel, editTodoId, todo }) => {
       <div className="w-full max-w-lg rounded-xl bg-white p-6 shadow-lg overflow-hidden">
         <div className="space-y-2">
           <h2 className="text-xl font-semibold text-gray-900">
-            Edit Todo{" "}
+            Edit this Todo {"->"} {editTitle}{" "}
             {/* <span className="font-semibold text-2xl ml-1 underline text-amber-700 overflow-auto scrollbar-none">
               {todoArray[todoId].title}?
             </span> */}

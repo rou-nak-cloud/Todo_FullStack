@@ -4,7 +4,9 @@ import TaskShow from "./components/TaskShow";
 import { useEffect, useState } from "react";
 import DeleteModal from "./components/DeleteModal";
 import EditModal from "./components/EditModal";
+import ErrorModal from "./components/ErrorModal";
 
+let timerId;
 const App = () => {
   const [todo, setTodo] = useState([]);
 
@@ -14,31 +16,85 @@ const App = () => {
   const [editModal, setEditModal] = useState(false);
   const [editTodoId, setEditTodoId] = useState(null);
 
-  async function addTask(input) {
-    const inputData = {
-      title: input,
-    };
+  const [errorModal, setErrorModal] = useState(false);
+  const [errorText, setErrorText] = useState("");
 
-    const resData = await axios.post(
-      "http://localhost:8001/todo/create",
-      inputData,
+  function timer() {
+    clearTimeout(timerId);
+    timerId = setInterval(() => {
+      setErrorModal(false);
+      setErrorText("");
+    }, 2000);
+  }
+
+  function checkAddTask(input) {
+    if (!input || !input.trim()) {
+      setErrorModal(true);
+      setErrorText("Input fields cant be empty!!");
+      timer();
+      return false;
+    }
+    const matchFound = todo.some(
+      (item) => item.title.toLowerCase() === input.trim().toLowerCase(),
     );
-    console.log(resData.data);
-    getAllTask();
+    if (matchFound) {
+      setErrorModal(true);
+      setErrorText("Same task already exists!!");
+      timer();
+      return false;
+    }
+    return true;
+  }
+  function checkEditTask(input) {
+    if (!input || !input.trim()) {
+      setErrorModal(true);
+      setErrorText("Edit input field cant be empty!!");
+      timer();
+      return false;
+    }
+    const matchFound = todo.some(
+      (item) =>
+        item._id !== editTodoId &&
+        item.title.toLowerCase() === input.trim().toLowerCase(),
+    );
+    if (matchFound) {
+      setErrorModal(true);
+      setErrorText("This edit task already exists!!");
+      timer();
+      return false;
+    }
+    return true;
+  }
+
+  async function addTask(input) {
+    if (checkAddTask(input)) {
+      const inputData = {
+        title: input.trim(),
+      };
+
+      const resData = await axios.post(
+        "http://localhost:8001/todo/create",
+        inputData,
+      );
+      console.log(resData.data);
+      getAllTask();
+    }
   }
   async function addEditTask(input, updateIndex) {
-    const inputData = {
-      title: input,
-    };
+    if (checkEditTask(input)) {
+      const inputData = {
+        title: input.trim(),
+      };
 
-    const resData = await axios.put(
-      `http://localhost:8001/todo/update/${updateIndex}`,
-      inputData,
-    );
-    console.log(resData.data);
-    getAllTask();
-    setEditModal(false);
-    setEditTodoId(null);
+      const resData = await axios.put(
+        `http://localhost:8001/todo/update/${updateIndex}`,
+        inputData,
+      );
+      console.log(resData.data);
+      getAllTask();
+      setEditModal(false);
+      setEditTodoId(null);
+    }
   }
 
   async function getAllTask() {
@@ -108,6 +164,7 @@ const App = () => {
           todo={todo}
         />
       )}
+      {errorModal && <ErrorModal errorText={errorText} />}
     </>
   );
 };
