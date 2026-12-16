@@ -20,7 +20,7 @@ export const updateTodo = async (req, res) => {
     data.title = title;
 
     await data.save();
-    console.log(data);
+    // console.log(data);
 
     return res.status(200).json({
       success: true,
