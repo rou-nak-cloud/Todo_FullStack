@@ -73,9 +73,9 @@ const EditModal = () => {
     <>
       <form
         onSubmit={handleSubmit(handleAddNewTask)}
-        className="flex items-center justify-center p-4 fixed inset-0 z-50  bg-black/50 backdrop-blur-sm"
+        className="flex items-center justify-center p-4 fixed inset-0 z-50 bg-amber-100/70"
       >
-        <div className="w-full max-w-lg rounded-xl bg-white p-6 shadow-lg overflow-hidden">
+        <div className="w-full max-w-lg rounded-xl bg-amber-100/90 p-6 shadow-lg overflow-hidden">
           <div className="space-y-2">
             <h2 className="text-xl font-semibold text-gray-900">
               Edit this Todo {}{" "}

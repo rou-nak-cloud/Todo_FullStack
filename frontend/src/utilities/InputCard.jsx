@@ -19,7 +19,7 @@ const InputCard = ({ addTask }) => {
   }
   return (
     <>
-      <div className="inputBox w-[70%] md:w-[30%]">
+      <div className="inputBox w-[90%] md:w-[30%]">
         <form onSubmit={handleSubmit(handleAddTask)} className="flex gap-2 ">
           <input
             type="text"
@@ -35,7 +35,7 @@ const InputCard = ({ addTask }) => {
             //   value={input}
             //   onChange={(e) => setInput(e.target.value)}
             // onKeyDown={handleEnter} doesn't need for type submit buttons
-            className={`border border-amber-700/80 outline-none focus:ring-1 focus:ring-amber-800 px-3 py-2 w-full rounded-md focus:rounded-lg duration-200 ease-in placeholder:text-amber-600 placeholder:opacity-50 placeholder:pl-16 text-amber-700 font-medium text-md ${errors.title ? "border-red-500 focus:ring-red-500" : ""}`}
+            className={`border border-amber-700/80 outline-none focus:ring-1 focus:ring-amber-800 px-3 py-2 w-full rounded-md focus:rounded-lg duration-200 ease-in placeholder:text-amber-600 placeholder:opacity-50 max-sm:placeholder:text-[12px] md:placeholder:pl-16 text-amber-700 font-medium text-md ${errors.title ? "border-red-500 focus:ring-red-500" : ""}`}
           />
           <button
             type="submit" // submit for handleEnter()
