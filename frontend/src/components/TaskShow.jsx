@@ -8,15 +8,17 @@ const TaskShow = ({ todo, delTodo, editTodo }) => {
     editTodo(index);
   }
   return (
-    <div className="taskWrapper bg-amber-100/40 p-4">
+    <div className="taskWrapper p-4 overflow-y-scroll scrollbar-none">
       {todo.map((task) => {
         return (
           <div
             key={task._id}
-            className="max-sm:w-full max-md:w[80%] w-[60%] mx-auto flex flex-col mb-3"
+            className="max-sm:w-full max-md:w[80%] w-[55%] mx-auto flex flex-col mb-3 bg-amber-500/20 rounded-md"
           >
-            <div className=" flex justify-between items-center p-3 bg-amber-100/50">
-              <h2 className="text-xl font-medium">{task?.title}</h2>
+            <div className=" flex justify-between items-center p-3 ">
+              <h2 className="text-xl font-medium w-[80%] overflow-y-scroll scrollbar-none">
+                {task?.title}
+              </h2>
               <div className="buttons flex items-center gap-5">
                 <button
                   onClick={() => handleEditTodo(task._id)}

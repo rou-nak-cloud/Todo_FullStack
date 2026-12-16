@@ -135,14 +135,18 @@ const App = () => {
 
   return (
     <>
-      <div className=" bg-amber-50">
-        <AddTask addTask={addTask} />
+      <div className=" h-screen bg-amber-100/40 overflow-hidden ease-in">
+        <div className="bg-amber-100/70 h-[20%]">
+          <AddTask addTask={addTask} />
+        </div>
         {todo.length === 0 ? (
-          <p className="py-8 text-center text-xl text-rose-500/60 ">
-            No Todos yet!!
+          <p className="py-8 bg-amber-100/30 h-[80%] flex items-center justify-center text-center text-4xl text-amber-800/60 ">
+            No Todos yet, Chill !!
           </p>
         ) : (
-          <TaskShow todo={todo} delTodo={delTodo} editTodo={editTodo} />
+          <div className="bg-amber-100/40 h-[80%] overflow-y-scroll scrollbar-none">
+            <TaskShow todo={todo} delTodo={delTodo} editTodo={editTodo} />
+          </div>
         )}
         {/* <TaskShow todo={todo} delTodo={delTodo} editTodo={editTodo} /> */}
       </div>

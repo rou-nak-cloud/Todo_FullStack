@@ -1,3 +1,4 @@
+import { Pencil, X } from "lucide-react";
 import { useState } from "react";
 
 const EditModal = ({ addEditTask, cancelDel, editTodoId, todo }) => {
@@ -41,15 +42,15 @@ const EditModal = ({ addEditTask, cancelDel, editTodoId, todo }) => {
         <div className="mt-6 flex justify-end gap-3">
           <button
             onClick={handleCancelDel}
-            className="rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 cursor-pointer"
+            className="rounded-lg border border-amber-300 bg-amber-100/30 px-4 py-2 text-sm font-medium text-gray-700 hover:bg-amber-100 cursor-pointer"
           >
-            Cancel
+            <X />
           </button>
           <button
             onClick={() => handleAddNewTask()}
-            className="rounded-lg bg-teal-400 px-4 py-2 text-sm font-medium text-white hover:bg-teal-500 duration-150 ease-in cursor-pointer"
+            className="rounded-lg bg-amber-600/60 px-4 py-2 text-sm font-medium text-white hover:bg-amber-600/90 duration-150 ease-in cursor-pointer"
           >
-            Add
+            <Pencil />
           </button>
         </div>
       </div>
