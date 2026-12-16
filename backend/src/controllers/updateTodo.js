@@ -3,10 +3,7 @@ import todoSchema from "../models/todoSchema.js";
 export const updateTodo = async (req, res) => {
   try {
     const { title } = req.body;
-    // console.log(title);
-
     const todoId = req.params.id;
-    // console.log(todoId);
 
     const data = await todoSchema.findOne({
       _id: todoId,
@@ -17,10 +14,21 @@ export const updateTodo = async (req, res) => {
         message: "Todo not found",
       });
     }
-    data.title = title;
 
+    const existingTodo = await todoSchema.findOne({
+      _id: { $ne: todoId },
+      title: { $regex: `^${title}$`, $options: "i" },
+    });
+
+    if (existingTodo) {
+      return res.status(400).json({
+        success: false,
+        message: "Task already exists",
+      });
+    }
+
+    data.title = title;
     await data.save();
-    // console.log(data);
 
     return res.status(200).json({
       success: true,

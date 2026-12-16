@@ -1,12 +1,13 @@
 import { SquarePen, Trash } from "lucide-react";
+import { Link } from "react-router-dom";
 
-const TaskCard = ({ delTodo, editTodo, task }) => {
+const TaskCard = ({ delTodo, task, index }) => {
   function handleDeleteTodo(index) {
     delTodo(index);
   }
-  function handleEditTodo(index) {
-    editTodo(index);
-  }
+  //   function handleEditTodo(index) {
+  //     editTodo(index);
+  //   }
   return (
     <>
       <div className="max-sm:w-full max-md:w[80%] w-[55%] mx-auto flex flex-col mb-3 bg-amber-500/20 rounded-md">
@@ -15,14 +16,16 @@ const TaskCard = ({ delTodo, editTodo, task }) => {
             {task?.title}
           </h2>
           <div className="buttons flex items-center gap-5">
+            <Link to={`/update/${index}`}>
+              <button
+                // onClick={() => handleEditTodo(index)}
+                className="px-4 py-2 bg-amber-500/50 hover:bg-amber-600/50 duration-200 ease-in rounded-lg cursor-pointer"
+              >
+                <SquarePen />
+              </button>
+            </Link>
             <button
-              onClick={() => handleEditTodo(task._id)}
-              className="px-4 py-2 bg-amber-500/50 hover:bg-amber-600/50 duration-200 ease-in rounded-lg cursor-pointer"
-            >
-              <SquarePen />
-            </button>
-            <button
-              onClick={() => handleDeleteTodo(task._id)}
+              onClick={() => handleDeleteTodo(index)}
               className="px-4 py-2 bg-rose-500/50 hover:bg-rose-600/50 duration-200 ease-in rounded-lg cursor-pointer"
             >
               <Trash />

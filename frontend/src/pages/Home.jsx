@@ -3,61 +3,62 @@ import AddTask from "../components/AddTask";
 import TaskShow from "../components/TaskShow";
 import { useEffect, useState } from "react";
 import DeleteModal from "../components/DeleteModal";
-import EditModal from "../components/EditModal";
 import Footer from "../components/Footer";
+import { toast } from "react-hot-toast";
 
 const Home = () => {
+  const [reloadFlag, setReloadFlag] = useState(false);
   const [todo, setTodo] = useState([]);
 
   const [deleteModal, setDeleteModal] = useState(false);
   const [delTodoId, setDelTodoId] = useState(null);
 
-  const [editModal, setEditModal] = useState(false);
-  const [editTodoId, setEditTodoId] = useState(null);
-
-  //   const [errorModal, setErrorModal] = useState(false);
-  //   const [errorText, setErrorText] = useState("");
-
-  function checkAddTask(input) {
-    if (!input || !input.trim()) {
-      //   setErrorModal(true);
-      //   setErrorText("Input fields cant be empty!!");
-      return false;
-    }
-    const matchFound = todo.some(
-      (item) => item.title.toLowerCase() === input.trim().toLowerCase(),
-    );
-    if (matchFound) {
-      //   setErrorModal(true);
-      //   setErrorText("Same task already exists!!");
-      return false;
-    }
-    return true;
-  }
-  function checkEditTask(input) {
-    if (!input || !input.trim()) {
-      //   setErrorModal(true);
-      //   setErrorText("Edit input field cant be empty!!");
-
-      return false;
-    }
-    const matchFound = todo.some(
-      (item) =>
-        item._id !== editTodoId &&
-        item.title.toLowerCase() === input.trim().toLowerCase(),
-    );
-    if (matchFound) {
-      //   setErrorModal(true);
-      //   setErrorText("This edit task already exists!!");
-      return false;
-    }
-    return true;
+  //   helper function to reload the page with reloadFlag
+  function triggerReload() {
+    setReloadFlag((prev) => !prev);
+    // prev tells => flip whatever the latest boolean value is right now.
   }
 
-  async function addTask(input) {
-    if (checkAddTask(input)) {
+  //   function checkAddTask(input) {
+  //     if (!input || !input.trim()) {
+  //       //   setErrorModal(true);
+  //       //   setErrorText("Input fields cant be empty!!");
+  //       return false;
+  //     }
+  //     const matchFound = todo.some(
+  //       (item) => item.title.toLowerCase() === input.trim().toLowerCase(),
+  //     );
+  //     if (matchFound) {
+  //       //   setErrorModal(true);
+  //       //   setErrorText("Same task already exists!!");
+  //       return false;
+  //     }
+  //     return true;
+  //   }
+  //   function checkEditTask(input) {
+  //     if (!input || !input.trim()) {
+  //       //   setErrorModal(true);
+  //       //   setErrorText("Edit input field cant be empty!!");
+
+  //       return false;
+  //     }
+  //     const matchFound = todo.some(
+  //       (item) =>
+  //         item._id !== editTodoId &&
+  //         item.title.toLowerCase() === input.trim().toLowerCase(),
+  //     );
+  //     if (matchFound) {
+  //       //   setErrorModal(true);
+  //       //   setErrorText("This edit task already exists!!");
+  //       return false;
+  //     }
+  //     return true;
+  //   }
+
+  async function addTask(input, setError) {
+    try {
       const inputData = {
-        title: input.trim(),
+        title: input,
       };
 
       const resData = await axios.post(
@@ -65,38 +66,37 @@ const Home = () => {
         inputData,
       );
       console.log(resData.data);
-      getAllTask();
-    }
-  }
-  async function addEditTask(input, updateIndex) {
-    if (checkEditTask(input)) {
-      const inputData = {
-        title: input.trim(),
-      };
-
-      const resData = await axios.put(
-        `http://localhost:8001/todo/update/${updateIndex}`,
-        inputData,
-      );
-      console.log(resData.data);
-      getAllTask();
-      setEditModal(false);
-      setEditTodoId(null);
+      toast.success(resData.data.message);
+      triggerReload();
+      //   getAllTask();
+      return true; // for reset in input card
+    } catch (error) {
+      console.log("Backend error:", error.response?.data);
+      const errMsg =
+        error.response?.data?.errors ||
+        error.response?.data?.message ||
+        "Failed to add Task..";
+      setError?.("title", { message: errMsg }); // put the backend error msg in the title field that will be shown under the form in inputCard
+      return false;
     }
   }
 
-  async function getAllTask() {
-    const resData = await axios.get("http://localhost:8001/todo/getAll");
-    console.log(resData.data.data);
-    setTodo(resData.data.data);
-  }
+  // use in the useEffect hook
+  //   async function getAllTask() {
+  //     const resData = await axios.get("http://localhost:8001/todo/getAll");
+  //     console.log(resData.data.data);
+  //     setTodo(resData.data.data);
+  // The linter doesn't inspect the body of every external helper function deeply enough to prove that setTodo only runs after await axios.get(...). To be safe, it sees an external function call inside useEffect and warns you as if it were calling setState synchronously.
+  //   }
 
   async function deleteTask(delTodoId) {
     const resData = await axios.delete(
       `http://localhost:8001/todo/delete/${delTodoId}`,
     );
     console.log(resData);
-    getAllTask();
+    toast.success(resData.data.message);
+    triggerReload();
+    // getAllTask();
     setDeleteModal(false);
     setDelTodoId(null);
   }
@@ -105,21 +105,39 @@ const Home = () => {
     setDelTodoId(index);
     setDeleteModal(true);
   }
-  function editTodo(index) {
-    setEditTodoId(index);
-    setEditModal(true);
-  }
+  //   function editTodo(index) {
+  //     setEditTodoId(index);
+  //     setEditModal(true);
+  //   }
 
   function cancelDel() {
     setDeleteModal(false);
-    setEditModal(false);
+    // setEditModal(false);
     setDelTodoId(null);
-    setEditTodoId(null);
+    // setEditTodoId(null);
   }
 
   useEffect(() => {
-    getAllTask();
-  }, []);
+    // getAllTask(); lint error -> moving the async function inside useEffect is what silences the linter.
+    let active = true; // this is because race condition
+
+    async function getAllTasks() {
+      try {
+        const resData = await axios.get("http://localhost:8001/todo/getAll");
+        if (active) {
+          setTodo(resData.data.data);
+        }
+      } catch (error) {
+        console.log(error);
+      }
+    }
+    getAllTasks();
+
+    // clean up function to avoid race condition
+    return () => {
+      active = false;
+    };
+  }, [reloadFlag]);
 
   return (
     <>
@@ -133,7 +151,7 @@ const Home = () => {
           </p>
         ) : (
           <div className="bg-amber-100/40 h-[77%] overflow-y-scroll scrollbar-none">
-            <TaskShow todo={todo} delTodo={delTodo} editTodo={editTodo} />
+            <TaskShow todo={todo} delTodo={delTodo} />
           </div>
         )}
         {/* <TaskShow todo={todo} delTodo={delTodo} editTodo={editTodo} /> */}
@@ -149,14 +167,14 @@ const Home = () => {
         />
       )}
 
-      {editModal && (
+      {/* {editModal && (
         <EditModal
           addEditTask={addEditTask}
           cancelDel={cancelDel}
           editTodoId={editTodoId}
           todo={todo}
         />
-      )}
+      )} */}
     </>
   );
 };
