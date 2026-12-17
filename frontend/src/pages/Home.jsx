@@ -73,8 +73,8 @@ const Home = () => {
     } catch (error) {
       console.log("Backend error:", error.response?.data);
       const errMsg =
-        error.response?.data?.errors ||
-        error.response?.data?.message ||
+        error.response?.data?.errors || // yuo validation errors
+        error.response?.data?.message || // backend validation errors
         "Failed to add Task..";
       setError?.("title", { message: errMsg }); // put the backend error msg in the title field that will be shown under the form in inputCard
       return false;
@@ -86,7 +86,7 @@ const Home = () => {
   //     const resData = await axios.get("http://localhost:8001/todo/getAll");
   //     console.log(resData.data.data);
   //     setTodo(resData.data.data);
-  // The linter doesn't inspect the body of every external helper function deeply enough to prove that setTodo only runs after await axios.get(...). To be safe, it sees an external function call inside useEffect and warns you as if it were calling setState synchronously.
+  // The linter doesn't inspect the body of every external helper function deeply enough to prove that setTodo only runs after await axios.get(...). To be safe, it sees an external function call inside useEffect and warns as if it were calling setState synchronously.
   //   }
 
   async function deleteTask(delTodoId) {
@@ -150,7 +150,7 @@ const Home = () => {
             No Todos yet, Chill !!
           </p>
         ) : (
-          <div className="bg-amber-100/40 h-[77%] overflow-y-scroll scrollbar-none">
+          <div className="bg-amber-100/40 h-[75%] overflow-y-scroll scrollbar-none">
             <TaskShow todo={todo} delTodo={delTodo} />
           </div>
         )}
