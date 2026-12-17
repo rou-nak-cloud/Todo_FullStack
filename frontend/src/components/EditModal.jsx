@@ -1,9 +1,9 @@
-import axios from "axios";
 import { Pencil, X } from "lucide-react";
 import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "react-hot-toast";
 import { useNavigate, useParams } from "react-router-dom";
+import api from "../api/axios";
 
 const EditModal = () => {
   const {
@@ -25,7 +25,7 @@ const EditModal = () => {
 
   async function loadTodo() {
     try {
-      const res = await axios.get(`http://localhost:8001/todo/getById/${id}`);
+      const res = await api.get(`/todo/getById/${id}`);
       const title = res.data?.data?.title ?? "No title Found";
       setValue("titleEdit", title);
     } catch (error) {
@@ -40,10 +40,7 @@ const EditModal = () => {
         title: input,
       };
 
-      const resData = await axios.put(
-        `http://localhost:8001/todo/update/${id}`,
-        inputData,
-      );
+      const resData = await api.put(`/todo/update/${id}`, inputData);
       console.log(resData.data);
       navigate("/");
       toast.success(resData.data.message);

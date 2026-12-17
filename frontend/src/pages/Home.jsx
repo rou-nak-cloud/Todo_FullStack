@@ -1,10 +1,10 @@
-import axios from "axios";
 import AddTask from "../components/AddTask";
 import TaskShow from "../components/TaskShow";
 import { useEffect, useState } from "react";
 import DeleteModal from "../components/DeleteModal";
 import Footer from "../components/Footer";
 import { toast } from "react-hot-toast";
+import api from "./../api/axios";
 
 const Home = () => {
   const [reloadFlag, setReloadFlag] = useState(false);
@@ -61,10 +61,7 @@ const Home = () => {
         title: input,
       };
 
-      const resData = await axios.post(
-        "http://localhost:8001/todo/create",
-        inputData,
-      );
+      const resData = await api.post("/todo/create", inputData);
       console.log(resData.data);
       toast.success(resData.data.message);
       triggerReload();
@@ -90,9 +87,7 @@ const Home = () => {
   //   }
 
   async function deleteTask(delTodoId) {
-    const resData = await axios.delete(
-      `http://localhost:8001/todo/delete/${delTodoId}`,
-    );
+    const resData = await api.delete(`/todo/delete/${delTodoId}`);
     console.log(resData);
     toast.success(resData.data.message);
     triggerReload();
@@ -123,7 +118,7 @@ const Home = () => {
 
     async function getAllTasks() {
       try {
-        const resData = await axios.get("http://localhost:8001/todo/getAll");
+        const resData = await api.get("/todo/getAll");
         if (active) {
           setTodo(resData.data.data);
         }
