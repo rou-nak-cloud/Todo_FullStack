@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import DeleteModal from "../components/DeleteModal";
 import Footer from "../components/Footer";
 import { toast } from "react-hot-toast";
-import api from "./../api/axios";
+import api from "../api/axios.js";
 
 const Home = () => {
   const [reloadFlag, setReloadFlag] = useState(false);
