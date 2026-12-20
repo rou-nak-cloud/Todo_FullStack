@@ -64,10 +64,18 @@ const EditModal = () => {
   useEffect(() => {
     if (!id) return;
     loadTodo();
-  }, [id]);
+  }, [id]); // this will not cause new value vanishes and pop out the old value
 
   return (
     <>
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 z-40 flex items-center justify-center overflow-hidden select-none"
+      >
+        <span className="text-[clamp(4rem,16vw,14rem)] font-black tracking-tight text-amber-900/10 uppercase whitespace-nowrap">
+          EDIT TASK
+        </span>
+      </div>
       <form
         onSubmit={handleSubmit(handleAddNewTask)}
         className="flex items-center justify-center p-4 fixed inset-0 z-50 bg-amber-100/70"
