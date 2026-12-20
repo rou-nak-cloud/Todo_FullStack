@@ -70,7 +70,7 @@ const EditModal = () => {
     <>
       <div
         aria-hidden="true"
-        className="pointer-events-none fixed inset-0 top-0 z-40 flex items-start justify-center overflow-hidden select-none"
+        className="pointer-events-none fixed inset-0 top-20 md:top-0 z-40 flex items-start justify-center overflow-hidden select-none"
       >
         <span className="text-[clamp(4rem,16vw,14rem)] font-black tracking-tight text-amber-900/20 uppercase whitespace-nowrap">
           EDIT TASK

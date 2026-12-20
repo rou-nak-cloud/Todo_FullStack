@@ -13,9 +13,9 @@ const TaskCard = ({ delTodo, task, index }) => {
       <div className="max-sm:w-full max-md:w[80%] w-[55%] mx-auto flex flex-col mb-3 mt-1 bg-amber-500/20 rounded-md relative">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-7 -right-60 z-10 flex justify-center overflow-hidden select-none"
+          className="pointer-events-none absolute inset-x-0 top-5 -right-10 md:top-7 md:-right-60 z-10 flex justify-center overflow-hidden select-none"
         >
-          <span className="text-[clamp(1rem,3vw,2rem)] leading-none opacity-60">
+          <span className="text-[clamp(1.5rem,3vw,2rem)] leading-none opacity-50">
             🦙
           </span>
         </div>
