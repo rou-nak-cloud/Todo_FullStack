@@ -4,7 +4,7 @@ A full-stack Todo web application built with React, Tailwind CSS, `react-hook-fo
 
 ## Live Demo
 
-- **Live Link:** `todo-frontend-fs.vercel.app`
+- **Live Link:** [TODO-FS](https://todo-frontend-fs.vercel.app)
 
 ## Features
 
