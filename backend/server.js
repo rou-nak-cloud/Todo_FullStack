@@ -9,9 +9,9 @@ const PORT = process.env.PORT;
 
 app.use(express.json());
 app.use(cors());
-app.use("/todo", todoRoute);
+await connectDB();
 
-connectDB();
+app.use("/todo", todoRoute);
 app.listen(PORT, () => {
   console.log(`Server Running at port ${PORT}`);
 });
