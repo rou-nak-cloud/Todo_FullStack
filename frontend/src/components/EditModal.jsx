@@ -12,7 +12,7 @@ const EditModal = () => {
     // reset,
     setError,
     setValue,
-    formState: { errors },
+    formState: { errors, isSubmitting },
   } = useForm();
 
   const { id } = useParams();
@@ -42,8 +42,8 @@ const EditModal = () => {
 
       const resData = await api.put(`/todo/update/${id}`, inputData);
       console.log(resData.data);
-      navigate("/");
       toast.success(resData.data.message);
+      navigate("/");
       return true;
     } catch (error) {
       console.log("Backend error:", error.response?.data);
@@ -64,7 +64,7 @@ const EditModal = () => {
   useEffect(() => {
     if (!id) return;
     loadTodo();
-  });
+  }, [id, loadTodo]);
 
   return (
     <>
@@ -100,6 +100,7 @@ const EditModal = () => {
             </button>
             <button
               type="submit"
+              disabled={isSubmitting}
               className="rounded-lg bg-amber-600/60 px-4 py-2 text-sm font-medium text-white hover:bg-amber-600/90 duration-150 ease-in cursor-pointer"
             >
               <Pencil />
