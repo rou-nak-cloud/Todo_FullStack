@@ -9,7 +9,7 @@ const EditModal = () => {
   const {
     register,
     handleSubmit,
-    reset,
+    // reset,
     setError,
     setValue,
     formState: { errors },
@@ -19,8 +19,8 @@ const EditModal = () => {
   const navigate = useNavigate();
 
   async function handleAddNewTask(data) {
-    const ok = await addEditTask(data.titleEdit, setError);
-    if (ok) reset();
+    await addEditTask(data.titleEdit, setError);
+    // if (ok) reset();
   }
 
   async function loadTodo() {
