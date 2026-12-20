@@ -10,7 +10,15 @@ const TaskCard = ({ delTodo, task, index }) => {
   //   }
   return (
     <>
-      <div className="max-sm:w-full max-md:w[80%] w-[55%] mx-auto flex flex-col mb-3 bg-amber-500/20 rounded-md">
+      <div className="max-sm:w-full max-md:w[80%] w-[55%] mx-auto flex flex-col mb-3 mt-1 bg-amber-500/20 rounded-md relative">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-7 -right-60 z-10 flex justify-center overflow-hidden select-none"
+        >
+          <span className="text-[clamp(1rem,3vw,2rem)] leading-none opacity-60">
+            🦙
+          </span>
+        </div>
         <div className=" flex justify-between items-center p-3 ">
           <h2 className="max-sm:text-lg text-xl font-medium w-[80%] overflow-y-scroll scrollbar-none">
             {task?.title}
