@@ -64,7 +64,7 @@ const EditModal = () => {
   useEffect(() => {
     if (!id) return;
     loadTodo();
-  }, [id, loadTodo]);
+  }, [id]);
 
   return (
     <>
